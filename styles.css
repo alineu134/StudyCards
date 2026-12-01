@@ -1,0 +1,690 @@
+
+/* Основные цвета и шрифт. */
+:root { font-family:Inter,"Segoe UI",Arial,sans-serif; /* Шрифт. */
+  color:#28223d; /* Цвет текста. */
+  background:#f7f6fc /* Фон. */
+} 
+/* Общие настройки элементов. */
+* { box-sizing:border-box /* Размер элемента. */
+} 
+/* Настройки страницы. */
+body { margin:0 /* Внешний отступ. */
+} 
+button,input,textarea,select { font:inherit /* Шрифт. */
+} 
+button { cursor:pointer /* Вид курсора. */
+} 
+button:disabled { opacity:.45; /* Прозрачность. */
+  cursor:not-allowed /* Вид курсора. */
+} 
+/* Расположение основных частей приложения. */
+.app { display:flex; /* Расположение. */
+  min-height:100vh /* Минимальная высота. */
+} 
+/* Боковое меню. */
+.side { width:260px; /* Ширина. */
+  flex-shrink:0; /* Запрет сжатия. */
+  background:#24163e; /* Фон. */
+  color:#eae4fb; /* Цвет текста. */
+  padding:26px 17px; /* Внутренний отступ. */
+  display:flex; /* Расположение. */
+  flex-direction:column; /* Направление элементов. */
+  gap:8px /* Промежуток. */
+} 
+.logo { font-weight:800; /* Жирность текста. */
+  font-size:25px; /* Размер текста. */
+  padding:9px 15px 30px; /* Внутренний отступ. */
+  color:white /* Цвет текста. */
+} 
+.logo b { color:#ad89ff /* Цвет текста. */
+} 
+.nav { border:0; /* Граница. */
+  text-align:left; /* Выравнивание текста. */
+  background:transparent; /* Фон. */
+  color:#cbbfe3; /* Цвет текста. */
+  border-radius:12px; /* Скругление. */
+  padding:14px 16px; /* Внутренний отступ. */
+  width:100%; /* Ширина. */
+  font-weight:600 /* Жирность текста. */
+} 
+.nav:hover,.nav.active { background:#6442b1; /* Фон. */
+  color:white /* Цвет текста. */
+} 
+.user { margin-top:auto; /* Отступ сверху. */
+  border-top:1px solid #483661; /* Верхняя граница. */
+  padding-top:18px /* Отступ внутри сверху. */
+} 
+.user button { background:transparent; /* Фон. */
+  color:#eee; /* Цвет текста. */
+  border:0; /* Граница. */
+  padding:9px /* Внутренний отступ. */
+} 
+.avatar { display:inline-flex; /* Расположение. */
+  width:38px; /* Ширина. */
+  height:38px; /* Высота. */
+  border-radius:50%; /* Скругление. */
+  background:#7954ce; /* Фон. */
+  align-items:center; /* Выравнивание. */
+  justify-content:center; /* Распределение. */
+  font-weight:800; /* Жирность текста. */
+  margin-right:9px /* Отступ справа. */
+} 
+/* Основная часть страницы. */
+.main { flex:1; /* Распределение места. */
+  padding:44px clamp(20px,5vw,75px); /* Внутренний отступ. */
+  max-width:1500px; /* Максимальная ширина. */
+  margin:auto; /* Внешний отступ. */
+  width:100% /* Ширина. */
+} 
+h1 { font-size:30px; /* Размер текста. */
+  margin:0 0 8px /* Внешний отступ. */
+} 
+h2 { margin:0 0 15px; /* Внешний отступ. */
+  font-size:22px /* Размер текста. */
+} 
+h3 { margin:0 0 9px /* Внешний отступ. */
+} 
+.muted { color:#817c91 /* Цвет текста. */
+} 
+.lead { margin:0 0 30px; /* Внешний отступ. */
+  color:#817c91 /* Цвет текста. */
+} 
+/* Карточки и блоки. */
+.panel { background:#fff; /* Фон. */
+  border:1px solid #eae6f3; /* Граница. */
+  border-radius:19px; /* Скругление. */
+  padding:26px; /* Внутренний отступ. */
+  box-shadow:0 9px 35px #32204b09 /* Тень. */
+} 
+.grid { display:grid; /* Расположение. */
+  grid-template-columns:repeat(2,minmax(0,1fr)); /* Количество и ширина столбцов. */
+  gap:20px /* Промежуток. */
+} 
+.three { display:grid; /* Расположение. */
+  grid-template-columns:repeat(3,minmax(0,1fr)); /* Количество и ширина столбцов. */
+  gap:18px /* Промежуток. */
+} 
+.stack { display:flex; /* Расположение. */
+  flex-direction:column; /* Направление элементов. */
+  gap:15px /* Промежуток. */
+} 
+.row { display:flex; /* Расположение. */
+  gap:12px; /* Промежуток. */
+  align-items:center; /* Выравнивание. */
+  flex-wrap:wrap /* Перенос элементов. */
+} 
+.between { justify-content:space-between /* Распределение. */
+} 
+/* Кнопки. */
+.btn { border:0; /* Граница. */
+  background:#754bd3; /* Фон. */
+  color:white; /* Цвет текста. */
+  padding:12px 19px; /* Внутренний отступ. */
+  border-radius:11px; /* Скругление. */
+  font-weight:700 /* Жирность текста. */
+} 
+.btn:hover { background:#603ab9 /* Фон. */
+} 
+.secondary { background:#f1ecfb; /* Фон. */
+  color:#6543a9 /* Цвет текста. */
+} 
+.secondary:hover { background:#e7dff7 /* Фон. */
+} 
+.danger { background:#fff0f1; /* Фон. */
+  color:#b72d4c /* Цвет текста. */
+} 
+.danger:hover { background:#ffe0e5 /* Фон. */
+} 
+/* Поля для ввода текста. */
+.field { width:100%; /* Ширина. */
+  border:1px solid #dcd6e9; /* Граница. */
+  border-radius:11px; /* Скругление. */
+  padding:12px 13px; /* Внутренний отступ. */
+  background:white; /* Фон. */
+  outline:none /* Обводка поля. */
+} 
+.field:focus { border-color:#8a61dd; /* Цвет границы. */
+  box-shadow:0 0 0 3px #8a61dd20 /* Тень. */
+} 
+label { font-weight:650; /* Жирность текста. */
+  font-size:14px; /* Размер текста. */
+  display:block; /* Расположение. */
+  margin-bottom:6px /* Отступ снизу. */
+} 
+.form-group { margin-bottom:16px /* Отступ снизу. */
+} 
+.small { font-size:13px /* Размер текста. */
+} 
+.pill { display:inline-block; /* Расположение. */
+  background:#f2edff; /* Фон. */
+  color:#6543a9; /* Цвет текста. */
+  padding:6px 10px; /* Внутренний отступ. */
+  border-radius:20px; /* Скругление. */
+  font-size:12px; /* Размер текста. */
+  font-weight:700 /* Жирность текста. */
+} 
+.setcard { display:flex; /* Расположение. */
+  flex-direction:column; /* Направление элементов. */
+  gap:12px /* Промежуток. */
+} 
+.setcard h3 { font-size:19px /* Размер текста. */
+} 
+.setcard .actions { margin-top:auto /* Отступ сверху. */
+} 
+.stat { font-size:30px; /* Размер текста. */
+  font-weight:800; /* Жирность текста. */
+  color:#704ac8 /* Цвет текста. */
+} 
+/* Вход и регистрация. */
+.authwrap { max-width:470px; /* Максимальная ширина. */
+  margin:8vh auto /* Внешний отступ. */
+} 
+.authwrap .panel { padding:35px /* Внутренний отступ. */
+} 
+.notice { padding:12px 15px; /* Внутренний отступ. */
+  border-radius:10px; /* Скругление. */
+  background:#f1ecff; /* Фон. */
+  color:#5e409c; /* Цвет текста. */
+  margin-bottom:18px /* Отступ снизу. */
+} 
+.error { background:#fff0f2; /* Фон. */
+  color:#a52d4d /* Цвет текста. */
+} 
+.success { background:#ecf9f0; /* Фон. */
+  color:#247746 /* Цвет текста. */
+} 
+.cardstudy { min-height:270px; /* Минимальная высота. */
+  display:flex; /* Расположение. */
+  align-items:center; /* Выравнивание. */
+  justify-content:center; /* Распределение. */
+  text-align:center; /* Выравнивание текста. */
+  flex-direction:column; /* Направление элементов. */
+  gap:15px; /* Промежуток. */
+  font-size:25px; /* Размер текста. */
+  font-weight:750; /* Жирность текста. */
+  border:2px solid #e4d8fb; /* Граница. */
+  background:linear-gradient(145deg,#fff,#f8f4ff); /* Фон. */
+  border-radius:18px; /* Скругление. */
+  padding:28px /* Внутренний отступ. */
+} 
+.answer { color:#704ac8; /* Цвет текста. */
+  font-size:23px /* Размер текста. */
+} 
+.progress { height:9px; /* Высота. */
+  border-radius:20px; /* Скругление. */
+  background:#eee8f8; /* Фон. */
+  overflow:hidden /* Лишнее содержимое. */
+} 
+.progress>div { height:100%; /* Высота. */
+  background:#7953d2; /* Фон. */
+  transition:width .2s /* Плавное изменение. */
+} 
+.option { width:100%; /* Ширина. */
+  text-align:left; /* Выравнивание текста. */
+  background:white; /* Фон. */
+  color:#2b2540; /* Цвет текста. */
+  border:1px solid #dcd6e9; /* Граница. */
+  padding:16px; /* Внутренний отступ. */
+  border-radius:12px; /* Скругление. */
+  font-weight:600 /* Жирность текста. */
+} 
+.option:hover { border-color:#8862d8; /* Цвет границы. */
+  background:#faf7ff /* Фон. */
+} 
+.option.selected { background:#ede4ff; /* Фон. */
+  border-color:#7953d2 /* Цвет границы. */
+} 
+.option.correct { background:#ecf9f0; /* Фон. */
+  border-color:#42a66d /* Цвет границы. */
+} 
+.option.wrong { background:#fff0f2; /* Фон. */
+  border-color:#da5c75 /* Цвет границы. */
+} 
+/* Затемнение за всплывающим окном. */
+.modalbg { position:fixed; /* Способ позиционирования. */
+  inset:0; /* Положение по краям. */
+  background:#21153380; /* Фон. */
+  display:grid; /* Расположение. */
+  place-items:center; /* Выравнивание внутри блока. */
+  padding:15px; /* Внутренний отступ. */
+  z-index:10 /* Порядок слоёв. */
+} 
+.modal { width:min(500px,100%); /* Ширина. */
+  background:white; /* Фон. */
+  border-radius:20px; /* Скругление. */
+  padding:28px; /* Внутренний отступ. */
+  box-shadow:0 20px 70px #120a2740 /* Тень. */
+} 
+.io { min-height:260px; /* Минимальная высота. */
+  display:flex; /* Расположение. */
+  flex-direction:column /* Направление элементов. */
+} 
+.io .bottom { margin-top:auto /* Отступ сверху. */
+} 
+.empty { padding:45px 15px; /* Внутренний отступ. */
+  text-align:center; /* Выравнивание текста. */
+  color:#817c91 /* Цвет текста. */
+} 
+.hidden { display:none!important /* Расположение. */
+} 
+.divider { border:0; /* Граница. */
+  border-top:1px solid #eee8f5; /* Верхняя граница. */
+  margin:20px 0 /* Внешний отступ. */
+} 
+.questionline { padding:14px; /* Внутренний отступ. */
+  border:1px solid #ece6f5; /* Граница. */
+  border-radius:12px; /* Скругление. */
+  margin-bottom:10px /* Отступ снизу. */
+} 
+.resultnum { font-size:66px; /* Размер текста. */
+  color:#754bd3; /* Цвет текста. */
+  font-weight:850 /* Жирность текста. */
+} 
+.link { background:none; /* Фон. */
+  border:0; /* Граница. */
+  color:#704ac8; /* Цвет текста. */
+  font-weight:700; /* Жирность текста. */
+  padding:7px /* Внутренний отступ. */
+} 
+.right { margin-left:auto /* Отступ слева. */
+} 
+/* Настройки для узкого экрана. */
+@media(max-width:900px) { .side { width:205px /* Ширина. */
+  } 
+  .grid,.three { grid-template-columns:1fr /* Количество и ширина столбцов. */
+  } 
+} 
+@media(max-width:650px) { .app { display:block /* Расположение. */
+  } 
+  .side { width:100%; /* Ширина. */
+    padding:12px; /* Внутренний отступ. */
+    gap:3px /* Промежуток. */
+  } 
+  .logo { padding:8px /* Внутренний отступ. */
+  } 
+  .nav { width:auto; /* Ширина. */
+    padding:9px /* Внутренний отступ. */
+  } 
+  .user { margin-top:6px /* Отступ сверху. */
+  } 
+  .main { padding:24px 15px /* Внутренний отступ. */
+  } 
+  .authwrap { margin:2vh auto /* Внешний отступ. */
+  } 
+  .panel { padding:18px /* Внутренний отступ. */
+  } 
+} 
+/* StudyCards desktop redesign — visual changes only */
+:root { font-family:Inter,"Segoe UI",Arial,sans-serif; /* Шрифт. */
+  background:#f8f7fd; /* Фон. */
+  color:#211a3b /* Цвет текста. */
+} 
+body { background:#f8f7fd /* Фон. */
+} 
+.side { width:245px; /* Ширина. */
+  background:linear-gradient(175deg,#24143d 0%,#281840 65%,#211336 100%); /* Фон. */
+  padding:24px 13px; /* Внутренний отступ. */
+  gap:0 /* Промежуток. */
+} 
+.logo { display:flex; /* Расположение. */
+  align-items:center; /* Выравнивание. */
+  gap:10px; /* Промежуток. */
+  padding:6px 11px 37px; /* Внутренний отступ. */
+  font-size:23px; /* Размер текста. */
+  letter-spacing:-.6px /* Расстояние между буквами. */
+} 
+.brand-icon { width:34px; /* Ширина. */
+  height:34px; /* Высота. */
+  display:inline-grid; /* Расположение. */
+  place-items:center; /* Выравнивание внутри блока. */
+  background:linear-gradient(135deg,#ab7aff,#6d32e9); /* Фон. */
+  border-radius:9px; /* Скругление. */
+  box-shadow:0 5px 14px #a37afa44; /* Тень. */
+  font-size:24px; /* Размер текста. */
+  color:white /* Цвет текста. */
+} 
+.nav-list { display:flex; /* Расположение. */
+  flex-direction:column; /* Направление элементов. */
+  gap:6px /* Промежуток. */
+} 
+.nav { display:flex; /* Расположение. */
+  align-items:center; /* Выравнивание. */
+  gap:13px; /* Промежуток. */
+  border-radius:10px; /* Скругление. */
+  padding:13px 14px; /* Внутренний отступ. */
+  font-size:14px; /* Размер текста. */
+  font-weight:600; /* Жирность текста. */
+  transition:background .15s /* Плавное изменение. */
+} 
+.nav-icon { font-size:19px; /* Размер текста. */
+  min-width:23px; /* Минимальная ширина. */
+  text-align:center /* Выравнивание текста. */
+} 
+.nav.active { background:#7543d4; /* Фон. */
+  box-shadow:0 4px 14px #170d2733 /* Тень. */
+} 
+.nav:hover:not(.active) { background:#ffffff14 /* Фон. */
+} 
+.user { border-top:1px solid #ffffff20; /* Верхняя граница. */
+  display:flex; /* Расположение. */
+  align-items:center; /* Выравнивание. */
+  justify-content:space-between; /* Распределение. */
+  padding-top:18px; /* Отступ внутри сверху. */
+  gap:4px /* Промежуток. */
+} 
+.user-profile { display:flex; /* Расположение. */
+  align-items:center; /* Выравнивание. */
+  flex:1; /* Распределение места. */
+  min-width:0; /* Минимальная ширина. */
+  text-align:left; /* Выравнивание текста. */
+  border-radius:12px; /* Скругление. */
+  padding:6px!important /* Внутренний отступ. */
+} 
+.user-profile:hover { background:#ffffff15 /* Фон. */
+} 
+.avatar { flex-shrink:0; /* Запрет сжатия. */
+  width:38px; /* Ширина. */
+  height:38px; /* Высота. */
+  margin-right:8px; /* Отступ справа. */
+  background:linear-gradient(140deg,#a56cff,#7032dc); /* Фон. */
+  box-shadow:0 4px 13px #9c68f044 /* Тень. */
+} 
+.user-label { font-size:13px; /* Размер текста. */
+  font-weight:700; /* Жирность текста. */
+  overflow:hidden; /* Лишнее содержимое. */
+  text-overflow:ellipsis; /* Как показать обрезанный текст. */
+  white-space:nowrap /* Перенос текста. */
+} 
+.user-label small { display:block; /* Расположение. */
+  font-size:11px; /* Размер текста. */
+  color:#b9a9d4; /* Цвет текста. */
+  font-weight:400; /* Жирность текста. */
+  margin-top:3px /* Отступ сверху. */
+} 
+.profile-chevron { margin-left:auto; /* Отступ слева. */
+  font-size:22px; /* Размер текста. */
+  color:#c2addf /* Цвет текста. */
+} 
+.logout-btn { display:flex; /* Расположение. */
+  flex-direction:column; /* Направление элементов. */
+  align-items:center; /* Выравнивание. */
+  gap:2px; /* Промежуток. */
+  font-size:20px!important; /* Размер текста. */
+  line-height:1 /* Высота строки. */
+} 
+.logout-btn span { font-size:10px /* Размер текста. */
+} 
+.main { padding:30px clamp(24px,4vw,60px); /* Внутренний отступ. */
+  max-width:none; /* Максимальная ширина. */
+  margin:0 /* Внешний отступ. */
+} 
+.main h1 { font-size:30px; /* Размер текста. */
+  letter-spacing:-.7px /* Расстояние между буквами. */
+} 
+.main h2 { font-size:21px /* Размер текста. */
+} 
+.lead { font-size:14px; /* Размер текста. */
+  margin-bottom:26px /* Отступ снизу. */
+} 
+.panel { border:1px solid #e9e4f3; /* Граница. */
+  border-radius:17px; /* Скругление. */
+  box-shadow:0 5px 22px #29184d08 /* Тень. */
+} 
+.btn { background:#7541df; /* Фон. */
+  box-shadow:0 3px 8px #7441df18; /* Тень. */
+  border-radius:10px /* Скругление. */
+} 
+.btn:hover { background:#6734ce /* Фон. */
+} 
+.btn.secondary { background:#f3eefc; /* Фон. */
+  color:#6743b1; /* Цвет текста. */
+  box-shadow:none /* Тень. */
+} 
+.btn.secondary:hover { background:#eae0fa /* Фон. */
+} 
+/* Приветствие и поиск. */
+.library-top { display:flex; /* Расположение. */
+  align-items:flex-start; /* Выравнивание. */
+  justify-content:space-between; /* Распределение. */
+  gap:25px; /* Промежуток. */
+  margin-bottom:22px /* Отступ снизу. */
+} 
+.library-top .lead { margin-bottom:0 /* Отступ снизу. */
+} 
+.library-search { width:min(320px,38%); /* Ширина. */
+  flex-shrink:0 /* Запрет сжатия. */
+} 
+.library-search .field { border-radius:30px; /* Скругление. */
+  background:#fff; /* Фон. */
+  box-shadow:0 5px 18px #27154a0b /* Тень. */
+} 
+.wave { font-size:25px /* Размер текста. */
+} 
+/* Статистика библиотеки. */
+.stats-row { display:grid; /* Расположение. */
+  grid-template-columns:repeat(3,minmax(0,1fr)); /* Количество и ширина столбцов. */
+  gap:15px; /* Промежуток. */
+  margin-bottom:28px /* Отступ снизу. */
+} 
+.stat-tile { background:linear-gradient(125deg,#fff,#f3efff); /* Фон. */
+  border:1px solid #ebe5f7; /* Граница. */
+  border-radius:15px; /* Скругление. */
+  display:flex; /* Расположение. */
+  align-items:center; /* Выравнивание. */
+  gap:14px; /* Промежуток. */
+  padding:17px 20px; /* Внутренний отступ. */
+  box-shadow:0 5px 15px #2a18500a /* Тень. */
+} 
+.stat-tile strong { display:block; /* Расположение. */
+  font-size:22px; /* Размер текста. */
+  color:#201739 /* Цвет текста. */
+} 
+.stat-tile small { font-size:12px; /* Размер текста. */
+  color:#777087 /* Цвет текста. */
+} 
+.tile-icon { width:45px; /* Ширина. */
+  height:45px; /* Высота. */
+  border-radius:13px; /* Скругление. */
+  display:grid; /* Расположение. */
+  place-items:center; /* Выравнивание внутри блока. */
+  font-size:23px /* Размер текста. */
+} 
+.tile-icon.purple { background:#eee1ff; /* Фон. */
+  color:#8952e4 /* Цвет текста. */
+} 
+.tile-icon.blue { background:#e4efff; /* Фон. */
+  color:#4281d8 /* Цвет текста. */
+} 
+.tile-icon.green { background:#e3f7ed; /* Фон. */
+  color:#25a775 /* Цвет текста. */
+} 
+.section-header { display:flex; /* Расположение. */
+  justify-content:space-between; /* Распределение. */
+  align-items:center; /* Выравнивание. */
+  gap:15px; /* Промежуток. */
+  margin:0 0 15px /* Внешний отступ. */
+} 
+.section-header h2 { margin:0 /* Внешний отступ. */
+} 
+.library-filters { display:flex; /* Расположение. */
+  gap:9px; /* Промежуток. */
+  margin-bottom:16px /* Отступ снизу. */
+} 
+.filter-chip { border:1px solid #e5def2; /* Граница. */
+  border-radius:30px; /* Скругление. */
+  padding:8px 15px; /* Внутренний отступ. */
+  background:white; /* Фон. */
+  color:#6e6087; /* Цвет текста. */
+  font-size:12px; /* Размер текста. */
+  font-weight:700 /* Жирность текста. */
+} 
+.filter-chip.active { background:#7541df; /* Фон. */
+  color:white; /* Цвет текста. */
+  border-color:#7541df /* Цвет границы. */
+} 
+/* Расположение наборов. */
+.library-grid { gap:15px /* Промежуток. */
+} 
+/* Внешний вид учебного набора. */
+.new-setcard { display:flex; /* Расположение. */
+  flex-direction:row; /* Направление элементов. */
+  gap:15px; /* Промежуток. */
+  padding:12px; /* Внутренний отступ. */
+  min-height:150px /* Минимальная высота. */
+} 
+.set-cover { width:118px; /* Ширина. */
+  min-width:118px; /* Минимальная ширина. */
+  border-radius:13px; /* Скругление. */
+  display:grid; /* Расположение. */
+  place-items:center; /* Выравнивание внутри блока. */
+  overflow:hidden; /* Лишнее содержимое. */
+  background:linear-gradient(135deg,#eadfff,#b79bf0) /* Фон. */
+} 
+.set-cover span { font-size:50px; /* Размер текста. */
+  filter:drop-shadow(0 5px 7px #0002) /* Эффект для элемента. */
+} 
+.cover-1 { background:linear-gradient(135deg,#d9e9ff,#8bb6f2) /* Фон. */
+} 
+.cover-2 { background:linear-gradient(135deg,#ffe1e7,#f4a4b9) /* Фон. */
+} 
+.cover-3 { background:linear-gradient(135deg,#e2f8ec,#a1dcbf) /* Фон. */
+} 
+.cover-4 { background:linear-gradient(135deg,#fff0ce,#f5c982) /* Фон. */
+} 
+.cover-5 { background:linear-gradient(135deg,#e3e5ff,#a8a9ef) /* Фон. */
+} 
+.set-details { display:flex; /* Расположение. */
+  flex-direction:column; /* Направление элементов. */
+  min-width:0; /* Минимальная ширина. */
+  flex:1 /* Распределение места. */
+} 
+.set-details h3 { font-size:16px; /* Размер текста. */
+  margin:3px 0 7px; /* Внешний отступ. */
+  white-space:nowrap; /* Перенос текста. */
+  overflow:hidden; /* Лишнее содержимое. */
+  text-overflow:ellipsis /* Как показать обрезанный текст. */
+} 
+.set-details .muted { font-size:12px; /* Размер текста. */
+  margin:0; /* Внешний отступ. */
+  line-height:1.4; /* Высота строки. */
+  max-height:35px; /* Максимальная высота. */
+  overflow:hidden /* Лишнее содержимое. */
+} 
+.set-meta { font-size:12px; /* Размер текста. */
+  color:#766d8b; /* Цвет текста. */
+  margin-top:9px /* Отступ сверху. */
+} 
+.set-details .actions { margin-top:auto; /* Отступ сверху. */
+  gap:7px /* Промежуток. */
+} 
+.set-details .actions .btn { font-size:12px; /* Размер текста. */
+  padding:8px 12px /* Внутренний отступ. */
+} 
+.icon-btn { background:#f4effb; /* Фон. */
+  border:0; /* Граница. */
+  border-radius:9px; /* Скругление. */
+  padding:7px 11px; /* Внутренний отступ. */
+  color:#6940b3; /* Цвет текста. */
+  font-size:17px /* Размер текста. */
+} 
+.delete-icon { background:#fff0f3; /* Фон. */
+  color:#ba3c60 /* Цвет текста. */
+} 
+/* Окно профиля. */
+.profile-modal { padding:0; /* Внутренний отступ. */
+  overflow:hidden; /* Лишнее содержимое. */
+  width:min(460px,100%); /* Ширина. */
+  border:1px solid #e7dcf9; /* Граница. */
+  box-shadow:0 28px 100px #180e3466 /* Тень. */
+} 
+.profile-banner { position:relative; /* Способ позиционирования. */
+  background:linear-gradient(130deg,#2a174b,#6d3fc1 75%,#8e58e6); /* Фон. */
+  text-align:center; /* Выравнивание текста. */
+  padding:36px 20px 30px; /* Внутренний отступ. */
+  color:white /* Цвет текста. */
+} 
+.profile-banner h2 { font-size:24px; /* Размер текста. */
+  margin:12px 0 5px; /* Внешний отступ. */
+  color:white /* Цвет текста. */
+} 
+.profile-banner p { font-size:13px; /* Размер текста. */
+  color:#e6d9ff; /* Цвет текста. */
+  margin:0 /* Внешний отступ. */
+} 
+.profile-big-avatar { margin:auto; /* Внешний отступ. */
+  width:74px; /* Ширина. */
+  height:74px; /* Высота. */
+  border-radius:50%; /* Скругление. */
+  display:grid; /* Расположение. */
+  place-items:center; /* Выравнивание внутри блока. */
+  background:linear-gradient(135deg,#b892ff,#773de6); /* Фон. */
+  border:3px solid #ffffff55; /* Граница. */
+  font-size:35px; /* Размер текста. */
+  font-weight:800; /* Жирность текста. */
+  box-shadow:0 10px 25px #150c3540 /* Тень. */
+} 
+.profile-close { position:absolute; /* Способ позиционирования. */
+  right:14px; /* Отступ справа. */
+  top:12px; /* Отступ сверху. */
+  border:0; /* Граница. */
+  background:#ffffff20; /* Фон. */
+  color:white; /* Цвет текста. */
+  border-radius:50%; /* Скругление. */
+  font-size:25px; /* Размер текста. */
+  width:34px; /* Ширина. */
+  height:34px /* Высота. */
+} 
+.profile-close:hover { background:#ffffff40 /* Фон. */
+} 
+.profile-body { padding:24px /* Внутренний отступ. */
+} 
+.profile-info { display:flex; /* Расположение. */
+  justify-content:space-between; /* Распределение. */
+  gap:20px; /* Промежуток. */
+  padding:15px 4px; /* Внутренний отступ. */
+  border-bottom:1px solid #f0eaf8; /* Нижняя граница. */
+  font-size:14px /* Размер текста. */
+} 
+.profile-info span { color:#81778f /* Цвет текста. */
+} 
+.profile-info strong { color:#2b2045 /* Цвет текста. */
+} 
+.profile-actions { display:flex; /* Расположение. */
+  justify-content:flex-end; /* Распределение. */
+  gap:10px; /* Промежуток. */
+  margin-top:24px /* Отступ сверху. */
+} 
+@media(max-width:1000px) { .side { width:205px /* Ширина. */
+  } 
+  .stats-row { grid-template-columns:repeat(3,1fr) /* Количество и ширина столбцов. */
+  } 
+  .new-setcard { flex-direction:column /* Направление элементов. */
+  } 
+  .set-cover { width:100%; /* Ширина. */
+    height:95px /* Высота. */
+  } 
+  .library-grid { grid-template-columns:repeat(2,1fr) /* Количество и ширина столбцов. */
+  } 
+} 
+@media(max-width:720px) { .side { width:100% /* Ширина. */
+  } 
+  .app { display:block /* Расположение. */
+  } 
+  .stats-row,.library-grid { grid-template-columns:1fr /* Количество и ширина столбцов. */
+  } 
+  .library-top { flex-direction:column /* Направление элементов. */
+  } 
+  .library-search { width:100% /* Ширина. */
+  } 
+  .new-setcard { flex-direction:row /* Направление элементов. */
+  } 
+  .set-cover { width:100px; /* Ширина. */
+    min-width:100px; /* Минимальная ширина. */
+    height:auto /* Высота. */
+  } 
+  .section-header { align-items:flex-start; /* Выравнивание. */
+    flex-direction:column /* Направление элементов. */
+  } 
+  .main { padding:22px 16px /* Внутренний отступ. */
+  } 
+} 
