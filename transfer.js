@@ -1,32 +1,45 @@
-async function io() { // Функция рисует экран "Импорт / Экспорт".
-    const response = await api('list_sets'); // Просим Python дать список всех наборов карточек.
-    if (!response) return; //  Если Python ничего не вернул (например, ошибка) — выходим из функции.
-    const options = response.sets.map((set) => // Делаем HTML-строчки для выпадающего списка <select>.
-    // Для каждого набора создаём <option> с id и названием.
-    `<option value="${set.id}">${esc(set.title)}</option>` 
-    ).join(''); 
-    // Рисуем весь экран: заголовок и две панели — импорт и экспорт.
-    shell(`<h1>Импорт / Экспорт</h1>
+async function io() {
+    // 1. Получаем список всех наборов карточек из Python
+    const response = await api('list_sets');
+
+    // Если Python ничего не вернул (ошибка) — выходим из функции
+    if (!response) return;
+
+    // 2. Формируем HTML-опции для выпадающего списка <select>
+    // Для каждого набора создаём <option> с id и названием
+    const options = response.sets.map((set) =>
+        `<option value="${set.id}">${esc(set.title)}</option>`
+    ).join('');
+
+    // 3. Рисуем весь экран: заголовок и две панели — импорт и экспорт
+    shell(`
+        <h1>Импорт / Экспорт</h1>
         <p class="lead">Обмен наборами через JSON-файлы</p>
         <div class="grid">
             <div class="panel io">
                 <h2>Импорт набора</h2>
                 <p class="muted">Загрузить независимую копию набора из JSON.</p>
-                <div class="bottom"><button class="btn" id="import">Выбрать файл</button></div>
+                <div class="bottom">
+                    <button class="btn" id="import">Выбрать файл</button>
+                </div>
             </div>
             <div class="panel io">
                 <h2>Экспорт набора</h2>
                 <p class="muted">Сохранить выбранный набор в JSON.</p>
                 <div class="bottom">
                     <select class="field" id="select">${options}</select>
-                    <button class="btn" style="margin-top:12px" id="export" ${response.sets.length ? '' : 'disabled'}>Экспортировать</button>
+                    <button class="btn" style="margin-top:12px" id="export" ${response.sets.length ? '' : 'disabled'}>
+                        Экспортировать
+                    </button>
                 </div>
             </div>
-        </div>`);
-    $('export').onclick = exportSelectedSet; //Говорим: "когда нажмут кнопку экспорта — вызови exportSelectedSet".
-    $('import').onclick = importSelectedSet; // // То же самое для кнопки импорта.
-} 
+        </div>
+    `);
 
+    // 4. Навешиваем обработчики на кнопки
+    $('export').onclick = exportSelectedSet; // Кнопка «Экспортировать» → запускаем экспорт
+    $('import').onclick = importSelectedSet; // Кнопка «Выбрать файл» → запускаем импорт
+}
 // Экспорт: берём выбранный набор и сохраняем в JSON-файл.
 async function exportSelectedSet() { 
     const selectedSetId = Number($('select').value); // Number(...) превращает строку в число.
