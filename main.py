@@ -1,34 +1,22 @@
-# STUDYCARDS — ЗАПУСК ПРИЛОЖЕНИЯ
-# Этот файл запускается командой python main.py (или через Запустить.bat).
-# Порядок: создаётся объект StudyCards -> открывается index.html в pywebview ->
-# JavaScript вызывает методы объекта через window.pywebview.api.
-# База данных сохраняется отдельно в %LOCALAPPDATA%\StudyCards\studycards.db.
-# Точка входа в настольное приложение StudyCards.
-# Python запускает локальное окно, а HTML/CSS/JS отвечают за интерфейс.
-from pathlib import Path  # Подключаем pathlib для использования в этом модуле.
-import webview  # Подключаем webview для использования в этом модуле.
-from backend import StudyCards  # Подключаем backend для использования в этом модуле.
+from pathlib import Path  # Для работы с путями к файлам приложения
+import webview  # Для создания окна приложения и связи js с ph
+from backend import StudyCards  # Подключаем класс с основной логикой приложения
 
 
-def main():  # Объявляем функцию main; её тело выполняется при вызове.
-    # Создаём объект с логикой приложения и подключением к SQLite.
-    api = StudyCards()  # Задаём или обновляем значение api.
-    # pywebview отображает локальный HTML без веб-сервера.
-    # js_api делает методы Python доступными из JavaScript.
-    window = webview.create_window(  # Задаём или обновляем значение window.
-        'StudyCards',  # Выполняем указанный шаг текущей операции: 'StudyCards',.
-        str(Path(__file__).with_name('index.html').resolve()),  # Выполняем указанный шаг текущей операции: str(Path(__file__).with_name('index.html').resolve()),.
-        js_api=api,  # Задаём или обновляем значение js_api.
-        width=1200,  # Задаём или обновляем значение width.
-        height=800,  # Задаём или обновляем значение height.
-        min_size=(850, 600),  # Задаём или обновляем значение min_size.
-    )  # Завершаем текущий блок, список или вызов.
-    # Сохраняем ссылку на окно для операций с файловыми диалогами.
-    api.dialog = window  # Задаём или обновляем значение api.dialog.
-    # Запускаем цикл обработки событий окна.
-    webview.start(debug=False)  # Задаём или обновляем значение webview.start(debug.
+def main():  
+    api = StudyCards() #Создаём объект класса StudyCards. Он отвечает за основные операции программы и взаимодействие с базой данных SQLite
+    window = webview.create_window(  # Cоздаём обычное окно программы, внутри которого будет отображаться HTML-интерфейс
+        'StudyCards',  
+        str(Path(__file__).with_name('index.html').resolve()),  # программа ищет файл index.html, в котором находится внешний вид приложения, и открывает его в созданном окне.
+        js_api=api,  # Эта настройка связывает JavaScript с Python и позволяет вызывать методы Python из интерфейса
+        #Настройка размеров окна
+        width=1200, 
+        height=800,  
+        min_size=(850, 600),  
+    ) 
+    api.dialog = window  # Сохранение ссылки на окно чтобы другие методы Python могли обращаться к этому окну
+    webview.start(debug=False)  # Запускаем графическое окно приложения. После этого пользователь может работать с программой
 
 
-if __name__ == '__main__':  # Проверяем условие: __name__ == '__main__'.
-    # Этот блок выполняется только при прямом запуске main.py.
-    main()  # Выполняем указанный шаг текущей операции: main().
+if __name__ == '__main__':  
+    main()  
