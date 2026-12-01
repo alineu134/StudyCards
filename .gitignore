@@ -1,0 +1,11 @@
+# Локальные данные, зависимости и кэш не отправляем на GitHub.
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
